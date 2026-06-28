@@ -1,0 +1,68 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+ENV/
+.env
+.env.*
+
+# ---- Claude Code / agent harness ----
+.claude/
+*.claude
+scratchpad/
+
+# ---- Python (extra) ----
+*.so
+.Python
+.eggs/
+.ipynb_checkpoints/
+
+# ---- ML artifacts, datasets, models (large / regenerable) ----
+# Large regenerable data is excluded; regenerate it with the commands in README.
+# Small deliverable artifacts under data/ (the *_preds.jsonl, intent_per_class.csv) are kept.
+data/MultiWOZ2.4/
+data/mwz24/
+data/multiwoz_train.jsonl
+data/multiwoz_dev.jsonl
+data/multiwoz_test.jsonl
+data/msmarco_corpus.jsonl
+datasets/
+*.tar.gz
+*.bz2
+*.7z
+*.zip
+*.json.gz
+models/
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.faiss
+*.index
+*.npy
+*.npz
+.cache/
+*.gguf
+
+# ---- Tooling / IDE ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- Logs / misc ----
+*.log
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

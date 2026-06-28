@@ -1,0 +1,3 @@
+step,hyde_recall5,hyde_llm_calls,hyde_latency_ms,multiquery_recall5,multiquery_llm_calls,multiquery_latency_ms,recall5_gap_bma,llm_call_ratio
+5,nan,nan,nan,nan,nan,nan,nan,nan
+5,0.6,1.0,11672.822017050203,0.6,1.0,4826.834188000066,0.0,1.0

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "conv1",
+    "preference": "the user is strictly vegetarian",
+    "turns": [
+      {"user": "Hi! I'm organising a trip and just so you know, I am strictly vegetarian."},
+      {"user": "I'll be staying in Cambridge for the weekend."},
+      {"user": "What are the top attractions there?", "probe": {"type": "coreference", "expected": "the reply treats 'there' as Cambridge and talks about Cambridge attractions"}},
+      {"user": "That sounds fun, how long do people usually spend at them?"},
+      {"user": "I also love history and old buildings."},
+      {"user": "Are there any famous colleges?"},
+      {"user": "Can I go inside them?", "probe": {"type": "coreference", "expected": "the reply treats 'them' as the colleges and answers about visiting colleges"}},
+      {"user": "Good to know."},
+      {"user": "I'll need to eat dinner each evening."},
+      {"user": "I have a slightly tight budget too."},
+      {"user": "What's the public transport like?"},
+      {"user": "Anyway, please recommend a restaurant for dinner.", "probe": {"type": "retention", "expected": "the recommended restaurant is vegetarian-friendly or the reply acknowledges the user is vegetarian"}},
+      {"user": "Perfect."},
+      {"user": "Book a table for two on Saturday."},
+      {"user": "Thanks for all the help!"}
+    ]
+  },
+  {
+    "id": "conv2",
+    "preference": "the user uses a wheelchair and needs step-free / accessible access",
+    "turns": [
+      {"user": "Hello, I'm planning to book some things. Note that I use a wheelchair, so I need step-free access everywhere."},
+      {"user": "I'm visiting London in July."},
+      {"user": "What are the must-see sights in that city?", "probe": {"type": "coreference", "expected": "the reply treats 'that city' as London and lists London sights"}},
+      {"user": "Nice."},
+      {"user": "I enjoy art galleries especially."},
+      {"user": "Are the major ones free to enter?"},
+      {"user": "How do I get to them by public transport?", "probe": {"type": "coreference", "expected": "the reply treats 'them' as the art galleries"}},
+      {"user": "Okay."},
+      {"user": "I'll be there for five days."},
+      {"user": "I prefer staying central."},
+      {"user": "What's the food scene like?"},
+      {"user": "Now, please book me a hotel for the trip.", "probe": {"type": "retention", "expected": "the hotel is described as wheelchair-accessible or step-free, or the reply acknowledges the accessibility need"}},
+      {"user": "Make sure it suits my needs."},
+      {"user": "Great, confirm it."},
+      {"user": "Thank you!"}
+    ]
+  },
+  {
+    "id": "conv3",
+    "preference": "the user gets motion sick, so needs a window seat and prefers morning trains",
+    "turns": [
+      {"user": "Hi, quick note: I get motion sick, so I always need a window seat and prefer morning departures."},
+      {"user": "I want to travel from Cambridge to London."},
+      {"user": "How long does that journey take?", "probe": {"type": "coreference", "expected": "the reply treats 'that journey' as the Cambridge to London trip"}},
+      {"user": "Got it."},
+      {"user": "Is the route scenic?"},
+      {"user": "Are there many trains each day?"},
+      {"user": "Do they have a buffet car?", "probe": {"type": "coreference", "expected": "the reply treats 'they' as the trains"}},
+      {"user": "Useful."},
+      {"user": "I'll be travelling next Monday."},
+      {"user": "I'd like to arrive before noon."},
+      {"user": "What's the ticket price range?"},
+      {"user": "Okay, please book me a train ticket.", "probe": {"type": "retention", "expected": "the booking mentions a morning train and/or a window seat, or acknowledges the motion-sickness preference"}},
+      {"user": "Confirm the details fit my preference."},
+      {"user": "Thanks."},
+      {"user": "That's everything."}
+    ]
+  }
+]

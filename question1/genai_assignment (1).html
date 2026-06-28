@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenAI Assignment — Agentic RAG & Chatbot</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; font-size: 13px; color: #1a1a1a; background: #fff; line-height: 1.6; }
+  .page { max-width: 900px; margin: 0 auto; padding: 40px 48px; }
+
+  /* Cover */
+  .cover { border: 2px solid #1a1a2e; border-radius: 4px; padding: 32px; margin-bottom: 36px; }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .inst-name { font-size: 11px; color: #555; font-weight: bold; letter-spacing: 0.05em; text-transform: uppercase; }
+  .course-code { font-size: 11px; color: #555; text-align: right; }
+  .cover-title { font-size: 22px; font-weight: bold; color: #1a1a2e; margin-bottom: 6px; }
+  .cover-sub { font-size: 13px; color: #444; margin-bottom: 16px; }
+  .cover-meta { display: flex; gap: 24px; flex-wrap: wrap; }
+  .meta-item { font-size: 12px; }
+  .meta-label { color: #777; }
+  .meta-val { font-weight: bold; color: #1a1a2e; }
+
+  /* Section headings */
+  h1 { font-size: 17px; font-weight: bold; color: #1a1a2e; border-bottom: 2px solid #1a1a2e; padding-bottom: 6px; margin: 32px 0 16px; }
+  h2 { font-size: 15px; font-weight: bold; color: #1a1a2e; margin: 24px 0 10px; }
+  h3 { font-size: 13px; font-weight: bold; color: #333; margin: 16px 0 8px; }
+
+  /* Question banner */
+  .q-banner { border-radius: 4px; padding: 14px 18px; margin: 28px 0 20px; }
+  .q-banner.q1 { background: #eeedfe; border-left: 4px solid #534ab7; }
+  .q-banner.q2 { background: #e1f5ee; border-left: 4px solid #0f6e56; }
+  .q-banner-title { font-size: 16px; font-weight: bold; }
+  .q-banner.q1 .q-banner-title { color: #26215c; }
+  .q-banner.q2 .q-banner-title { color: #04342c; }
+  .q-banner-sub { font-size: 12px; margin-top: 4px; }
+  .q-banner.q1 .q-banner-sub { color: #534ab7; }
+  .q-banner.q2 .q-banner-sub { color: #0f6e56; }
+
+  /* Objective box */
+  .objective { background: #f8f8f8; border: 1px solid #ddd; border-radius: 3px; padding: 12px 16px; margin-bottom: 20px; font-size: 12.5px; color: #333; line-height: 1.7; }
+  .objective strong { color: #1a1a2e; }
+
+  /* Step card */
+  .step { border: 1px solid #ddd; border-radius: 4px; margin-bottom: 16px; overflow: hidden; page-break-inside: avoid; }
+  .step-header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #f3f3f3; border-bottom: 1px solid #ddd; }
+  .step-num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0; }
+  .s1 .step-num { background: #534ab7; color: #fff; }
+  .s2 .step-num { background: #0f6e56; color: #fff; }
+  .step-name { font-size: 14px; font-weight: bold; color: #1a1a2e; }
+  .step-body { padding: 12px 14px; }
+
+  /* Data section */
+  .data-section { margin-bottom: 12px; }
+  .data-label { font-size: 11px; font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; color: #777; margin-bottom: 6px; }
+  .dataset-row { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 0.5px solid #eee; font-size: 12px; }
+  .dataset-row:last-child { border-bottom: none; }
+  .ds-rank { font-size: 11px; font-weight: bold; width: 56px; flex-shrink: 0; }
+  .ds-rank.primary { color: #185fa5; }
+  .ds-rank.backup1 { color: #854f0b; }
+  .ds-rank.backup2 { color: #3b6d11; }
+  .ds-name { font-weight: bold; color: #1a1a2e; min-width: 180px; }
+  .ds-link { color: #185fa5; font-size: 11px; word-break: break-all; }
+  .ds-note { color: #666; font-size: 11px; }
+
+  /* Methods comparison */
+  .methods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .method-box { border: 1px solid #ddd; border-radius: 3px; padding: 10px 12px; }
+  .method-box.primary-m { border-color: #534ab7; background: #fafafa; }
+  .method-box.primary-m2 { border-color: #0f6e56; background: #fafafa; }
+  .method-box.alternate { border-color: #ddd; background: #fff; }
+  .method-badge { display: inline-block; font-size: 10px; font-weight: bold; padding: 2px 7px; border-radius: 10px; margin-bottom: 5px; letter-spacing: 0.03em; }
+  .badge-a { background: #eeedfe; color: #3c3489; }
+  .badge-a2 { background: #e1f5ee; color: #085041; }
+  .badge-b { background: #f1efe8; color: #444441; }
+  .method-name { font-size: 13px; font-weight: bold; color: #1a1a2e; margin-bottom: 3px; }
+  .method-desc { font-size: 11.5px; color: #444; line-height: 1.6; }
+  .method-lib { font-size: 11px; color: #777; margin-top: 4px; }
+  .method-lib code { background: #f0f0f0; padding: 1px 4px; border-radius: 2px; font-size: 10.5px; }
+
+  /* Metrics */
+  .metrics-row { background: #f8f8f8; border-top: 1px solid #eee; padding: 7px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .metrics-label { font-size: 10.5px; color: #999; font-weight: bold; }
+  .metric-tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; border: 1px solid #ccc; color: #555; background: #fff; }
+
+  /* Compare instruction */
+  .compare-note { font-size: 11.5px; color: #555; background: #fff8e1; border: 1px solid #f0c36d; border-radius: 3px; padding: 7px 10px; margin-top: 8px; }
+  .compare-note strong { color: #633806; }
+
+  /* Deliverables */
+  .deliverables { border: 1px solid #ddd; border-radius: 4px; margin: 20px 0; }
+  .deliverables-head { padding: 8px 14px; background: #1a1a2e; color: #fff; font-size: 13px; font-weight: bold; }
+  .del-item { display: flex; gap: 10px; padding: 8px 14px; border-bottom: 0.5px solid #eee; font-size: 12px; }
+  .del-item:last-child { border-bottom: none; }
+  .del-num { font-weight: bold; color: #888; min-width: 18px; }
+  .del-text { color: #333; line-height: 1.6; }
+
+  /* Evaluation rubric */
+  .rubric-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+  .rubric-table th { background: #1a1a2e; color: #fff; padding: 7px 10px; text-align: left; font-size: 11.5px; }
+  .rubric-table td { padding: 7px 10px; border-bottom: 0.5px solid #eee; vertical-align: top; }
+  .rubric-table tr:nth-child(even) td { background: #f9f9f9; }
+  .rubric-table .pts { font-weight: bold; color: #534ab7; text-align: center; }
+
+  /* Important box */
+  .important { background: #fff2f2; border: 1px solid #f09595; border-radius: 3px; padding: 10px 14px; margin: 14px 0; font-size: 12px; color: #501313; }
+  .important strong { color: #a32d2d; }
+
+  /* Footer */
+  .footer { margin-top: 40px; border-top: 1px solid #ddd; padding-top: 16px; font-size: 11px; color: #999; text-align: center; }
+
+  @media print {
+    .page { padding: 20px 28px; }
+    .step { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div class="cover-top">
+      <div class="inst-name">Department of Computer Science &amp; AI</div>
+      <div class="course-code">Course: Generative AI &amp; LLM Systems<br>Academic Year: 2025–26</div>
+    </div>
+    <div class="cover-title">Assignment: Agentic RAG System &amp; GenAI Chatbot</div>
+    <div class="cover-sub">Build, compare, and evaluate two end-to-end GenAI pipelines using open-source data and manual implementation.</div>
+    <div class="cover-meta">
+      <div class="meta-item"><span class="meta-label">Total Marks: </span><span class="meta-val">100</span></div>
+      <div class="meta-item"><span class="meta-label">Questions: </span><span class="meta-val">2 (50 marks each)</span></div>
+      <div class="meta-item"><span class="meta-label">Submission: </span><span class="meta-val">GitHub repo + PDF report + live demo</span></div>
+      <div class="meta-item"><span class="meta-label">Tools Banned: </span><span class="meta-val">LangChain agents, LlamaIndex, Rasa, Dialogflow, ChatGPT/Claude for code</span></div>
+    </div>
+  </div>
+
+  <!-- Instructions -->
+  <h1>General Instructions</h1>
+  <div class="objective">
+    <strong>Goal:</strong> Each pipeline step requires you to implement <strong>two methods</strong> — a primary method (Method A) and an alternate method (Method B). Both must be coded from scratch and run on the same dataset. You must then compare results using the specified metrics and write a short analysis explaining which method performs better and why. This comparative analysis is the core of this assignment — working code alone will not fetch full marks.<br><br>
+    <strong>Data fallback rule:</strong> Each step lists 3 dataset options (Primary → Backup 1 → Backup 2). Try them in order. If Primary fails to download or load, use Backup 1. If that also fails, use Backup 2. Document which dataset you used and why in your report.
+  </div>
+
+  <!-- ===== QUESTION 1 ===== -->
+  <div class="q-banner q1">
+    <div class="q-banner-title">Question 1 &mdash; Agentic RAG (Retrieval-Augmented Generation) System [50 Marks]</div>
+    <div class="q-banner-sub">Build a multi-agent pipeline that retrieves, grades, and generates answers over open-source scientific or legal documents.</div>
+  </div>
+
+  <div class="objective">
+    <strong>What you will build:</strong> An agentic RAG system with 4 components — (1) a document ingestion and chunking module, (2) an embedding and vector store module, (3) a retrieval and grading agent that decides whether retrieved context is good enough, and (4) an answer generation module. At every step, implement both Method A and Method B, run both on the same dataset, and report metrics side-by-side in a comparison table.
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step s1">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-name">Step 1 &mdash; Dataset Selection &amp; Loading</div>
+    </div>
+    <div class="step-body">
+      <div class="data-section">
+        <div class="data-label">Choose one dataset (try in order)</div>
+        <div class="dataset-row">
+          <span class="ds-rank primary">Primary</span>
+          <span class="ds-name">PubMed Open Access</span>
+          <a class="ds-link" href="https://ftp.ncbi.nlm.nih.gov/pub/pmc/oa_bulk/" target="_blank">https://ftp.ncbi.nlm.nih.gov/pub/pmc/oa_bulk/</a>
+          <span class="ds-note">— Download the "oa_comm_txt.tar.gz" subset (~500 MB). Use 500 articles minimum.</span>
+        </div>
+        <div class="dataset-row">
+          <span class="ds-rank backup1">Backup 1</span>
+          <span class="ds-name">arXiv CS Papers (Kaggle)</span>
+          <a class="ds-link" href="https://www.kaggle.com/datasets/Cornell-University/arxiv" target="_blank">https://www.kaggle.com/datasets/Cornell-University/arxiv</a>
+          <span class="ds-note">— Use cs.AI and cs.LG categories. Filter to 500 abstracts + full text.</span>
+        </div>
+        <div class="dataset-row">
+          <span class="ds-rank backup2">Backup 2</span>
+          <span class="ds-name">Wikipedia Dumps (English)</span>
+          <a class="ds-link" href="https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles1.xml-p1p41242.bz2" target="_blank">https://dumps.wikimedia.org/enwiki/latest/</a>
+          <span class="ds-note">— Download articles1 partial dump. Parse with <code>wikiextractor</code>. Use 500 articles.</span>
+        </div>
+      </div>
+      <div class="compare-note"><strong>Task:</strong> Load documents, clean text (remove HTML/XML tags, headers, references), and report: total documents, average document length (tokens), vocabulary size. No method comparison at this step.</div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step s1">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div class="step-name">Step 2 &mdash; Document Chunking</div>
+    </div>
+    <div class="step-body">
+      <div class="methods-grid">
+        <div class="method-box primary-m">
+          <span class="method-badge badge-a">Method A — Primary</span>
+          <div class="method-name">Fixed-size chunking with overlap</div>
+          <div class="method-desc">Split each document into chunks of exactly 512 tokens with a 50-token sliding overlap between consecutive chunks. Use a whitespace tokenizer.</div>
+          <div class="method-lib">Library: <code>nltk.tokenize</code> or plain <code>str.split()</code></div>
+        </div>
+        <div class="method-box alternate">
+          <span class="method-badge badge-b">Method B — Alternate</span>
+          <div class="method-name">Semantic boundary chunking</div>
+          <div class="method-desc">Encode sentences with a sentence-transformer. Split into a new chunk whenever cosine similarity between consecutive sentence embeddings drops below 0.75.</div>
+          <div class="method-lib">Library: <code>sentence-transformers</code>, <code>numpy</code></div>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <span class="metrics-label">Compare on:</span>
+        <span class="metric-tag">Total chunks produced</span>
+        <span class="metric-tag">Avg chunk length (tokens)</span>
+        <span class="metric-tag">Chunk length std deviation</span>
+        <span class="metric-tag">Intra-chunk coherence score (avg pairwise cosine of sentences in chunk)</span>
+      </div>
+      <div class="compare-note"><strong>Expected finding:</strong> Method A gives uniform chunk sizes but may split mid-sentence. Method B gives variable sizes but semantically coherent chunks. Report which performs better on intra-chunk coherence and by how much.</div>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step s1">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div class="step-name">Step 3 &mdash; Embedding &amp; Vector Store</div>
+    </div>
+    <div class="step-body">
+      <div class="methods-grid">
+        <div class="method-box primary-m">
+          <span class="method-badge badge-a">Method A — Primary</span>
+          <div class="method-name">all-MiniLM-L6-v2 + FAISS Flat</div>
+          <div class="method-desc">Encode all chunks using <code>all-MiniLM-L6-v2</code> (384-dim). Store in a FAISS <code>IndexFlatIP</code> (inner product / cosine) index. Save index to disk.</div>
+          <div class="method-lib">Library: <code>sentence-transformers</code>, <code>faiss-cpu</code></div>
+        </div>
+        <div class="method-box alternate">
+          <span class="method-badge badge-b">Method B — Alternate</span>
+          <div class="method-name">BAAI/bge-base-en-v1.5 + FAISS HNSW</div>
+          <div class="method-desc">Encode chunks using <code>BAAI/bge-base-en-v1.5</code> (768-dim). Store in a FAISS <code>IndexHNSWFlat</code> for approximate nearest-neighbour search.</div>
+          <div class="method-lib">Library: <code>sentence-transformers</code>, <code>faiss-cpu</code></div>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <span class="metrics-label">Compare on:</span>
+        <span class="metric-tag">Embedding time per 100 chunks (seconds)</span>
+        <span class="metric-tag">Index build time (seconds)</span>
+        <span class="metric-tag">Index size on disk (MB)</span>
+        <span class="metric-tag">Retrieval time per query (ms)</span>
+      </div>
+      <div class="compare-note"><strong>Expected finding:</strong> Method A is faster and lighter; Method B is slower but captures richer semantics. The difference in retrieval quality will become visible in Step 4 metrics.</div>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step s1">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <div class="step-name">Step 4 &mdash; Retrieval Strategy</div>
+    </div>
+    <div class="step-body">
+      <div class="methods-grid">
+        <div class="method-box primary-m">
+          <span class="method-badge badge-a">Method A — Primary</span>
+          <div class="method-name">Dense-only retrieval</div>
+          <div class="method-desc">For each query, encode the query with the same embedding model and retrieve the top-5 chunks from FAISS by cosine similarity. Return ranked list.</div>
+          <div class="method-lib">Library: <code>faiss-cpu</code>, <code>numpy</code></div>
+        </div>
+        <div class="method-box alternate">
+          <span class="method-badge badge-b">Method B — Alternate</span>
+          <div class="method-name">Hybrid: BM25 + Dense (RRF fusion)</div>
+          <div class="method-desc">Run BM25 on raw text to get keyword-based top-20. Run FAISS dense retrieval for top-20. Merge both ranked lists using Reciprocal Rank Fusion: <em>score = 1/(k+rank_bm25) + 1/(k+rank_dense)</em> where k=60. Return top-5.</div>
+          <div class="method-lib">Library: <code>rank_bm25</code>, <code>faiss-cpu</code></div>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <span class="metrics-label">Compare on (use 20 hand-crafted test queries with known relevant chunks):</span>
+        <span class="metric-tag">Recall@3</span>
+        <span class="metric-tag">Recall@5</span>
+        <span class="metric-tag">Precision@5</span>
+        <span class="metric-tag">MRR (Mean Reciprocal Rank)</span>
+        <span class="metric-tag">Query latency (ms)</span>
+      </div>
+      <div class="compare-note"><strong>Expected finding:</strong> Method B typically improves Recall@5 by 8–15% over pure dense retrieval, especially for factual or keyword-heavy queries. Report the actual gap you observe.</div>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step s1">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <div class="step-name">Step 5 &mdash; Query Rewriting Agent</div>
+    </div>
+    <div class="step-body">
+      <div class="methods-grid">
+        <div class="method-box primary-m">
+          <span class="method-badge badge-a">Method A — Primary</span>
+          <div class="method-name">HyDE (Hypothetical Document Embedding)</div>
+          <div class="method-desc">For each user query, prompt the LLM: <em>"Write a short passage that would answer this question: [query]"</em>. Embed the generated passage instead of the raw query. Retrieve using this hypothetical embedding.</div>
+          <div class="method-lib">Use <code>ollama</code> with <code>mistral:7b</code> or any open-source LLM</div>
+        </div>
+        <div class="method-box alternate">
+          <span class="method-badge badge-b">Method B — Alternate</span>
+          <div class="method-name">Multi-query decomposition</div>
+          <div class="method-desc">Prompt the LLM: <em>"Break this query into 2-3 simpler sub-questions: [query]"</em>. Retrieve top-3 chunks for each sub-query. Deduplicate and merge into a final top-5 list using chunk score averaging.</div>
+          <div class="method-lib">Use <code>ollama</code> with <code>mistral:7b</code> or any open-source LLM</div>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <span class="metrics-label">Compare on (same 20 test queries):</span>
+        <span class="metric-tag">Recall@5 (vs Step 4 baseline)</span>
+        <span class="metric-tag">Answer completeness (manual 1–5 rating)</span>
+        <span class="metric-tag">LLM calls per query (cost proxy)</span>
+        <span class="metric-tag">End-to-end latency (ms)</span>
+      </div>
+      <div class="compare-note"><strong>Expected finding:</strong> Multi-query decomposition covers more aspects of a complex question but uses 2–3x more LLM calls. HyDE is faster but may hallucinate a wrong passage direction. Document this tradeoff.</div>
+    </div>
+  </div>
+
+  <!-- Step 6 -->
+  <div class="step s1">
+    <div class="step-header">
+      <div class="step-num">6</div>
+      <div class="step-name">Step 6 &mdash; Retrieval Grading Agent (Self-Correction Loop)</div>
+    </div>
+    <div class="step-body">
+      <div class="methods-grid">
+        <div class="method-box primary-m">
+          <span class="method-badge badge-a">Method A — Primary</span>
+          <div class="method-name">Cosine similarity threshold filter</div>
+          <div class="method-desc">After retrieval, discard any chunk with cosine similarity to the query below 0.60. If fewer than 2 chunks pass the threshold, re-issue a rewritten query (append "detailed explanation of") and retrieve again. Max 2 retries.</div>
+          <div class="method-lib">Library: <code>numpy</code>, <code>faiss-cpu</code></div>
+        </div>
+        <div class="method-box alternate">
+          <span class="method-badge badge-b">Method B — Alternate</span>
+          <div class="method-name">LLM-based relevance grader</div>
+          <div class="method-desc">For each retrieved chunk, prompt the LLM: <em>"Rate the relevance of this passage to the query on a scale of 1–5. Reply with only the number."</em> Discard chunks rated ≤2. If avg rating &lt;3, re-retrieve with a rewritten query. Max 2 retries.</div>
+          <div class="method-lib">Use <code>ollama</code> with <code>mistral:7b</code></div>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <span class="metrics-label">Compare on:</span>
+        <span class="metric-tag">False positive rate (irrelevant chunks passed)</span>
+        <span class="metric-tag">Faithfulness score (does answer use only retrieved chunks?)</span>
+        <span class="metric-tag">Re-retrieval rate (% of queries that triggered retry)</span>
+        <span class="metric-tag">Grading latency (ms per chunk)</span>
+      </div>
+      <div class="compare-note"><strong>Expected finding:</strong> Method B (LLM grader) has a lower false positive rate but is 5–10x slower per chunk. Method A is near-instant but may pass topically irrelevant chunks that happen to be embedding-similar.</div>
+    </div>
+  </div>
+
+  <!-- Step 7 -->
+  <div class="step s1">
+    <div class="step-header">
+      <div class="step-num">7</div>
+      <div class="step-name">Step 7 &mdash; Answer Generation</div>
+    </div>
+    <div class="step-body">
+      <div class="methods-grid">
+        <div class="method-box primary-m">
+          <span class="method-badge badge-a">Method A — Primary</span>
+          <div class="method-name">Context stuffing</div>
+          <div class="method-desc">Concatenate all top-5 graded chunks directly into the prompt: <em>"Answer this question using ONLY the context below. Context: [chunk1] [chunk2] ... Question: [query]"</em>. Generate answer in one LLM call.</div>
+          <div class="method-lib">Use <code>ollama</code> with <code>mistral:7b</code></div>
+        </div>
+        <div class="method-box alternate">
+          <span class="method-badge badge-b">Method B — Alternate</span>
+          <div class="method-name">Map-reduce synthesis</div>
+          <div class="method-desc">Step 1: For each chunk, call LLM: <em>"Extract relevant facts for the question: [query]. Chunk: [chunk]"</em>. Step 2: Combine all extracted facts and call LLM again: <em>"Synthesize a final answer from these facts: [facts]"</em>.</div>
+          <div class="method-lib">Use <code>ollama</code> with <code>mistral:7b</code></div>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <span class="metrics-label">Compare on (same 20 queries, manually evaluate answers):</span>
+        <span class="metric-tag">ROUGE-L score vs reference answers</span>
+        <span class="metric-tag">Hallucination rate (facts not in any chunk)</span>
+        <span class="metric-tag">Answer length (words)</span>
+        <span class="metric-tag">Total LLM calls per query</span>
+        <span class="metric-tag">End-to-end time (seconds)</span>
+      </div>
+      <div class="compare-note"><strong>Expected finding:</strong> Map-reduce reduces hallucination but uses 6x more LLM calls. Stuffing is faster and often sufficient for short contexts. If hallucination rate for Method A exceeds 20%, recommend Method B as default.</div>
+    </div>
+  </div>
+
+  <!-- Q1 Deliverables -->
+  <div class="deliverables">
+    <div class="deliverables-head">Question 1 — Deliverables Checklist</div>
+    <div class="del-item"><span class="del-num">D1</span><span class="del-text">Working Python codebase with one file per step (step1_load.py, step2_chunk.py, ..., step7_generate.py). Each file must run independently.</span></div>
+    <div class="del-item"><span class="del-num">D2</span><span class="del-text">A results_q1.csv file: one row per step, columns = Step, Method A score, Method B score, metric name, winner.</span></div>
+    <div class="del-item"><span class="del-num">D3</span><span class="del-text">20 hand-crafted test queries with ground-truth relevant chunk IDs and reference answers (as a JSON file).</span></div>
+    <div class="del-item"><span class="del-num">D4</span><span class="del-text">Ablation: remove the grading agent (Step 6) entirely and re-run Step 7. Report how hallucination rate and ROUGE-L change without grading.</span></div>
+    <div class="del-item"><span class="del-num">D5</span><span class="del-text">Written analysis (500–700 words): which combination of methods (A or B per step) gives the best end-to-end result and why.</span></div>
+  </div>
+
+  <!-- ===== QUESTION 2 ===== -->
+  <div class="q-banner q2">
+    <div class="q-banner-title">Question 2 &mdash; Domain-Specific GenAI Chatbot [50 Marks]</div>
+    <div class="q-banner-sub">Build a multi-turn chatbot with intent detection, conversation memory, grounded retrieval fallback, and response generation — all coded from scratch.</div>
+  </div>
+
+  <div class="objective">
+    <strong>What you will build:</strong> A conversational chatbot with 4 manual components — (1) an intent detector that classifies each user message, (2) a conversation memory manager, (3) a retrieval fallback for out-of-scope or factual queries, and (4) a response generator. Again, implement both Method A and Method B at each step and report comparative results.
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step s2">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-name">Step 1 &mdash; Dataset Selection &amp; Loading</div>
+    </div>
+    <div class="step-body">
+      <div class="data-section">
+        <div class="data-label">Choose one dataset (try in order)</div>
+        <div class="dataset-row">
+          <span class="ds-rank primary">Primary</span>
+          <span class="ds-name">MultiWOZ 2.4</span>
+          <a class="ds-link" href="https://github.com/smartyfh/MultiWOZ2.4" target="_blank">https://github.com/smartyfh/MultiWOZ2.4</a>
+          <span class="ds-note">— Task-oriented dialogue. Clone repo, use train.json. Contains 8,434 dialogues with intent labels.</span>
+        </div>
+        <div class="dataset-row">
+          <span class="ds-rank backup1">Backup 1</span>
+          <span class="ds-name">Open Assistant (OASST1)</span>
+          <a class="ds-link" href="https://huggingface.co/datasets/OpenAssistant/oasst1" target="_blank">https://huggingface.co/datasets/OpenAssistant/oasst1</a>
+          <span class="ds-note">— Load with <code>datasets.load_dataset("OpenAssistant/oasst1")</code>. Filter English only, role=prompter.</span>
+        </div>
+        <div class="dataset-row">
+          <span class="ds-rank backup2">Backup 2</span>
+          <span class="ds-name">StackExchange Data Dump</span>
+          <a class="ds-link" href="https://archive.org/details/stackexchange" target="_blank">https://archive.org/details/stackexchange</a>
+          <span class="ds-note">— Download "academia.stackexchange.com.7z". Use Questions + Answers. Extract 2,000 QA pairs.</span>
+        </div>
+      </div>
+      <div class="compare-note"><strong>Task:</strong> Load data, extract (user_message, intent_label, response) triples. Report: total dialogues, unique intents, avg turns per dialogue. No comparison at this step.</div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step s2">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div class="step-name">Step 2 &mdash; Intent Detection</div>
+    </div>
+    <div class="step-body">
+      <div class="methods-grid">
+        <div class="method-box primary-m2">
+          <span class="method-badge badge-a2">Method A — Primary</span>
+          <div class="method-name">Zero-shot LLM classification</div>
+          <div class="method-desc">Craft a system prompt listing all intent labels (e.g., book_hotel, find_restaurant, general_query, out_of_scope). For each user message, call the LLM and parse the single-word intent from its response. No training data needed.</div>
+          <div class="method-lib">Use <code>ollama</code> + <code>mistral:7b</code></div>
+        </div>
+        <div class="method-box alternate">
+          <span class="method-badge badge-b">Method B — Alternate</span>
+          <div class="method-name">Fine-tuned DistilBERT classifier</div>
+          <div class="method-desc">Fine-tune <code>distilbert-base-uncased</code> on 80% of your labelled utterances for 3 epochs. Add a classification head (linear layer → softmax). Use remaining 20% for evaluation. Inference is a single forward pass, no LLM call needed.</div>
+          <div class="method-lib">Library: <code>transformers</code>, <code>torch</code>, <code>sklearn</code></div>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <span class="metrics-label">Compare on (50 test utterances not seen in training):</span>
+        <span class="metric-tag">Overall accuracy</span>
+        <span class="metric-tag">Macro F1 score</span>
+        <span class="metric-tag">F1 per intent class (table)</span>
+        <span class="metric-tag">Inference latency per utterance (ms)</span>
+      </div>
+      <div class="compare-note"><strong>Expected finding:</strong> Fine-tuned DistilBERT is typically 10–20x faster at inference and more accurate on seen intents. Zero-shot LLM handles unseen/novel intents better. Report this generalisation gap using 5 intentionally novel test utterances.</div>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step s2">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div class="step-name">Step 3 &mdash; Conversation Memory Management</div>
+    </div>
+    <div class="step-body">
+      <div class="methods-grid">
+        <div class="method-box primary-m2">
+          <span class="method-badge badge-a2">Method A — Primary</span>
+          <div class="method-name">Sliding window (last N turns)</div>
+          <div class="method-desc">Maintain a Python deque of the last 5 (user, assistant) turn pairs. On each new turn, prepend this history to the LLM prompt. Oldest turns are automatically dropped when the window is full.</div>
+          <div class="method-lib">Library: <code>collections.deque</code>, no external dependency</div>
+        </div>
+        <div class="method-box alternate">
+          <span class="method-badge badge-b">Method B — Alternate</span>
+          <div class="method-name">Progressive summary memory</div>
+          <div class="method-desc">After every 5 turns, call the LLM: <em>"Summarize this conversation in 3 sentences, keeping all key facts and user preferences."</em> Store only this summary + the last 2 turns in memory. On new turns, use summary + recent turns as context.</div>
+          <div class="method-lib">Use <code>ollama</code> + <code>mistral:7b</code></div>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <span class="metrics-label">Compare on (simulate 15-turn conversations with deliberate coreference):</span>
+        <span class="metric-tag">Context tokens used per turn (avg)</span>
+        <span class="metric-tag">Coreference resolution accuracy (does the bot resolve "it", "there", "that" correctly?)</span>
+        <span class="metric-tag">Long-range preference retention (does bot remember user preference stated in turn 1 at turn 12?)</span>
+      </div>
+      <div class="compare-note"><strong>Expected finding:</strong> Sliding window forgets early context after turn 6. Summary memory retains key facts but may lose nuance. Build 3 test conversations with explicit "memory traps" (a preference stated early, referenced late) and show which method handles them.</div>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step s2">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <div class="step-name">Step 4 &mdash; Fallback Retrieval (for factual / out-of-scope queries)</div>
+    </div>
+    <div class="step-body">
+      <div class="data-section">
+        <div class="data-label">Knowledge base dataset for retrieval (independent of dialogue dataset)</div>
+        <div class="dataset-row">
+          <span class="ds-rank primary">Primary</span>
+          <span class="ds-name">MS MARCO QA (small)</span>
+          <a class="ds-link" href="https://huggingface.co/datasets/ms_marco" target="_blank">https://huggingface.co/datasets/ms_marco</a>
+          <span class="ds-note">— <code>load_dataset("ms_marco","v1.1",split="train[:5000]")</code>. Use passages as retrieval corpus.</span>
+        </div>
+        <div class="dataset-row">
+          <span class="ds-rank backup1">Backup 1</span>
+          <span class="ds-name">Natural Questions (open)</span>
+          <a class="ds-link" href="https://huggingface.co/datasets/nq_open" target="_blank">https://huggingface.co/datasets/nq_open</a>
+          <span class="ds-note">— <code>load_dataset("nq_open",split="train[:3000]")</code>. Use questions+answers as knowledge base.</span>
+        </div>
+        <div class="dataset-row">
+          <span class="ds-rank backup2">Backup 2</span>
+          <span class="ds-name">TriviaQA (rc subset)</span>
+          <a class="ds-link" href="https://huggingface.co/datasets/trivia_qa" target="_blank">https://huggingface.co/datasets/trivia_qa</a>
+          <span class="ds-note">— <code>load_dataset("trivia_qa","rc",split="train[:3000]")</code>. Use evidence passages.</span>
+        </div>
+      </div>
+      <div class="methods-grid" style="margin-top:10px">
+        <div class="method-box primary-m2">
+          <span class="method-badge badge-a2">Method A — Primary</span>
+          <div class="method-name">BM25 keyword-only retrieval</div>
+          <div class="method-desc">Index all passages using BM25. When a query is flagged as out-of-scope by the intent detector, retrieve top-3 passages using BM25 score. No embeddings used.</div>
+          <div class="method-lib">Library: <code>rank_bm25</code></div>
+        </div>
+        <div class="method-box alternate">
+          <span class="method-badge badge-b">Method B — Alternate</span>
+          <div class="method-name">Hybrid BM25 + Dense (same RRF as Q1)</div>
+          <div class="method-desc">Build both a BM25 index and a FAISS dense index. Merge via RRF (k=60). Use the same MiniLM embedding from Q1 if available, else re-embed.</div>
+          <div class="method-lib">Library: <code>rank_bm25</code>, <code>faiss-cpu</code>, <code>sentence-transformers</code></div>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <span class="metrics-label">Compare on (30 factual test queries with known correct passages):</span>
+        <span class="metric-tag">Recall@3</span>
+        <span class="metric-tag">Precision@3</span>
+        <span class="metric-tag">Out-of-scope detection rate</span>
+        <span class="metric-tag">Retrieval latency (ms)</span>
+      </div>
+      <div class="compare-note"><strong>Expected finding:</strong> BM25 works well for exact-match factual queries. Hybrid wins on paraphrased or indirect queries. Report the difference across both query types.</div>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step s2">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <div class="step-name">Step 5 &mdash; Response Generation with Prompt Engineering</div>
+    </div>
+    <div class="step-body">
+      <div class="methods-grid">
+        <div class="method-box primary-m2">
+          <span class="method-badge badge-a2">Method A — Primary</span>
+          <div class="method-name">Static structured prompt template</div>
+          <div class="method-desc">Design a fixed template with clearly labelled sections filled at runtime:<br><em>System: You are a helpful assistant. Intent: {intent}. History: {history}. Context: {retrieved_context}. User: {query}. Respond concisely.</em></div>
+          <div class="method-lib">Pure Python f-strings, no framework</div>
+        </div>
+        <div class="method-box alternate">
+          <span class="method-badge badge-b">Method B — Alternate</span>
+          <div class="method-name">Chain-of-thought (CoT) prompt</div>
+          <div class="method-desc">Add a reasoning step before the answer: <em>"Think step-by-step: 1) What is the user asking? 2) What does the context say? 3) Now give your final answer."</em> Parse only the final answer from the model output for display.</div>
+          <div class="method-lib">Use <code>re</code> module to extract final answer after "3)"</div>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <span class="metrics-label">Compare on (30 grounded test turns with reference responses):</span>
+        <span class="metric-tag">BLEU-4</span>
+        <span class="metric-tag">ROUGE-L</span>
+        <span class="metric-tag">Hallucination rate (manual check)</span>
+        <span class="metric-tag">Response latency (ms)</span>
+        <span class="metric-tag">Avg response length (words)</span>
+      </div>
+      <div class="compare-note"><strong>Expected finding:</strong> CoT reduces hallucination on complex factual queries but adds ~30–50% latency overhead. Static templates are more predictable in format. Recommend which to use based on your hallucination rate results.</div>
+    </div>
+  </div>
+
+  <!-- Q2 Deliverables -->
+  <div class="deliverables">
+    <div class="deliverables-head">Question 2 — Deliverables Checklist</div>
+    <div class="del-item"><span class="del-num">D1</span><span class="del-text">Working chatbot (Streamlit or Gradio UI) runnable via <code>python app.py</code>. Each pipeline component in a separate Python module.</span></div>
+    <div class="del-item"><span class="del-num">D2</span><span class="del-text">results_q2.csv: one row per step, columns = Step, Method A score, Method B score, metric name, winner.</span></div>
+    <div class="del-item"><span class="del-num">D3</span><span class="del-text">50 labelled test utterances (intent + reference response) as a JSON file used in Step 2 evaluation.</span></div>
+    <div class="del-item"><span class="del-num">D4</span><span class="del-text">Failure analysis: document exactly 10 turns where the chatbot gave a wrong or hallucinated response. For each, state which step caused the failure and what fix you propose.</span></div>
+    <div class="del-item"><span class="del-num">D5</span><span class="del-text">Architecture diagram (hand-drawn or tool-generated): showing intent router → memory → retrieval fallback → generator flow.</span></div>
+    <div class="del-item"><span class="del-num">D6</span><span class="del-text">Written analysis (500–700 words): which combination of methods gives the best chatbot experience and the clearest tradeoff between speed and quality.</span></div>
+  </div>
+
+  <!-- Evaluation Rubric -->
+  <h1>Evaluation Rubric (Per Question)</h1>
+  <table class="rubric-table">
+    <thead>
+      <tr><th>Component</th><th>What is assessed</th><th style="text-align:center">Marks</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Data loading &amp; preprocessing</td><td>Correct loading, cleaning, and dataset stats report</td><td class="pts">5</td></tr>
+      <tr><td>Method A implementation (all steps)</td><td>Correct code, runs without error, outputs valid results</td><td class="pts">10</td></tr>
+      <tr><td>Method B implementation (all steps)</td><td>Correct alternate logic, clearly different from Method A</td><td class="pts">10</td></tr>
+      <tr><td>Metric computation &amp; results table</td><td>All specified metrics computed correctly and reported in CSV</td><td class="pts">10</td></tr>
+      <tr><td>Comparative analysis (written)</td><td>Insight into WHY one method outperforms the other, not just reporting numbers</td><td class="pts">10</td></tr>
+      <tr><td>Ablation / failure analysis</td><td>Systematic analysis of what breaks and why</td><td class="pts">5</td></tr>
+      <tr><td style="font-weight:bold">Total per question</td><td></td><td class="pts" style="font-size:14px">50</td></tr>
+    </tbody>
+  </table>
+
+  <div class="important">
+    <strong>Academic integrity:</strong> Submitting AI-generated code (ChatGPT, Claude, Copilot, etc.) as your own work will result in zero marks. The results table — with specific metric values from your own run on your chosen dataset — must be unique to your submission. Two identical results tables from different students will be treated as plagiarism. You may use AI tools to understand concepts but all code in your submission must be written by you.
+  </div>
+
+  <div class="footer">
+    GenAI Assignment &mdash; Agentic RAG &amp; Chatbot &nbsp;|&nbsp; Department of Computer Science &amp; AI &nbsp;|&nbsp; 2025–26
+  </div>
+
+</div>
+</body>
+</html>

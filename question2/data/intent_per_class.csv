@@ -1,0 +1,6 @@
+intent,support,zero_shot_f1,distilbert_f1
+attraction,10,0.4286,0.5714
+hotel,10,0.6667,0.8235
+restaurant,10,0.8889,0.8
+taxi,10,0.3333,0.4615
+train,10,0.9474,0.9474

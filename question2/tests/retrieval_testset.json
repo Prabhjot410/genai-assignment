@@ -1,0 +1,279 @@
+[
+  {
+    "query": "who coined the term democratic socialist",
+    "relevant_ids": [
+      7629
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "where does veal come from",
+    "relevant_ids": [
+      26728
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "Explain what an embedded computer system is",
+    "relevant_ids": [
+      35695
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "a what is a nerve cell",
+    "relevant_ids": [
+      40139
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "how long does it take for a onion seed to produce onions",
+    "relevant_ids": [
+      39654
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what ended the triassic period",
+    "relevant_ids": [
+      14743
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "which kingdom is multicellular and heterotrophic organisms that feed on plants and animals",
+    "relevant_ids": [
+      27771
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "tom brady sister",
+    "relevant_ids": [
+      13571
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "who created the first sewing machine",
+    "relevant_ids": [
+      10210,
+      10213
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what is cryptology",
+    "relevant_ids": [
+      25297
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "how does ford backup assist work",
+    "relevant_ids": [
+      19785,
+      19786,
+      19792
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what was windrush",
+    "relevant_ids": [
+      34788,
+      34794
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what is the characteristic of a gecko",
+    "relevant_ids": [
+      16335
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what are lintel arches",
+    "relevant_ids": [
+      31363
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "accounting definition of material cost",
+    "relevant_ids": [
+      21156
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "how to assess breathing rate",
+    "relevant_ids": [
+      19690
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what is body exfoliation",
+    "relevant_ids": [
+      18785
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "how long to grill a tri tip",
+    "relevant_ids": [
+      29957,
+      29959
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "how old do i have to be to be a bartender in texas",
+    "relevant_ids": [
+      1404
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "how long should a roof last",
+    "relevant_ids": [
+      2458
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "involuntary muscles found inside organs such as the stomach intestines and blood vessels are called",
+    "relevant_ids": [
+      31823
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "is boostrix a live vaccine",
+    "relevant_ids": [
+      20457
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what is the maximum tax free threshold per year",
+    "relevant_ids": [
+      38419
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "which organisms contain a nucleus",
+    "relevant_ids": [
+      35125
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "is quinlan an irish name",
+    "relevant_ids": [
+      34201
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what are colonies ?",
+    "relevant_ids": [
+      28971
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "food good for cholesterol",
+    "relevant_ids": [
+      32626,
+      32631,
+      32633
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "the Renaissance is considered the bridge between the Middle what",
+    "relevant_ids": [
+      12245
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what color is phlegm",
+    "relevant_ids": [
+      1211
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what is the most dangerous snake in the world",
+    "relevant_ids": [
+      26879
+    ],
+    "out_of_scope": false
+  },
+  {
+    "query": "what is the flavour of the number seven on a tuesday",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "how many invisible dragons live inside my left shoe",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "who won the 2095 martian underwater chess championship",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "translate the colour blue into the smell of thursday",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "what is the average salary of a unicorn accountant",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "how long does it take to knit a cloud out of moonlight",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "which planet did the fictional wizard zorbax retire to",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "what time does the imaginary city of flooble close",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "how many calories are in a spoonful of abstract sadness",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "what is the boiling point of a forgotten password",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "who is the current king of the nonexistent country glorbon",
+    "relevant_ids": [],
+    "out_of_scope": true
+  },
+  {
+    "query": "what language do the polka-dotted river stones speak",
+    "relevant_ids": [],
+    "out_of_scope": true
+  }
+]

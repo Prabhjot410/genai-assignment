@@ -1,0 +1,15 @@
+[project]
+name = "yotta-assignment"
+version = "0.1.0"
+description = "Agentic RAG pipeline over the arXiv dataset (7-step A/B comparison)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "sentence-transformers",
+    "faiss-cpu",
+    "rank-bm25",
+    "requests",
+    "tqdm",
+    "pymupdf",
+]

@@ -1,0 +1,39 @@
+# Root-level ignores for the whole assignment.
+# Each subproject (question1/, question2/) also has its own .gitignore,
+# which still applies within that folder.
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+ENV/
+.env
+.env.*
+
+# Claude Code / agent harness
+.claude/
+*.claude
+scratchpad/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs / caches
+*.log
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/

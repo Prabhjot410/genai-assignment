@@ -1,0 +1,970 @@
+{
+  "config": {
+    "llm_model": "mistral:7b",
+    "cosine_threshold": 0.6,
+    "min_pass_a": 2,
+    "llm_pass_score": 2,
+    "llm_retry_avg": 3.0,
+    "max_retries": 2,
+    "top_k": 5
+  },
+  "metrics": {
+    "method_a_cosine": {
+      "false_positive_rate": 0.2333333333333333,
+      "faithfulness": 0.7666666666666666,
+      "re_retrieval_rate_pct": 95.0,
+      "grade_lat_per_chunk_ms": 0.000228389872063417,
+      "total_latency_ms": 119.03014044983138
+    },
+    "method_b_llm": {
+      "false_positive_rate": 0.5558333333333334,
+      "faithfulness": 0.4441666666666667,
+      "re_retrieval_rate_pct": 10.0,
+      "grade_lat_per_chunk_ms": 1019.1133778498503,
+      "total_latency_ms": 6097.757736449785
+    },
+    "llm_speed_ratio": 4462165.369429662
+  },
+  "per_query_a": [
+    {
+      "query": "acoustic emission source localization on aircraft structures",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.0047_0"
+      ],
+      "relevant": [
+        "0704.0047_0",
+        "0704.0047_1"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00030213389739704627,
+      "total_latency_ms": 118.15642000146909,
+      "error": null
+    },
+    {
+      "query": "general regression neural network for locator performance",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.0047_3"
+      ],
+      "relevant": [
+        "0704.0047_0",
+        "0704.0047_1"
+      ],
+      "false_positive_rate": 1.0,
+      "faithfulness": 0.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00022106614778749645,
+      "total_latency_ms": 113.20782099937787,
+      "error": null
+    },
+    {
+      "query": "triangulation method for non-destructive testing",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.0047_7",
+        "0704.0047_0",
+        "0704.0047_6"
+      ],
+      "relevant": [
+        "0704.0047_0",
+        "0704.0047_1"
+      ],
+      "false_positive_rate": 0.6666666666666666,
+      "faithfulness": 0.3333333333333333,
+      "triggered_retry": false,
+      "retries": 0,
+      "grade_lat_per_chunk_ms": 0.00030099909054115415,
+      "total_latency_ms": 39.857050996943144,
+      "error": null
+    },
+    {
+      "query": "blind source separation for simultaneous acoustic sources",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.0050_0"
+      ],
+      "relevant": [
+        "0704.0047_0",
+        "0704.0047_1"
+      ],
+      "false_positive_rate": 1.0,
+      "faithfulness": 0.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00025486636635226506,
+      "total_latency_ms": 106.56354700040538,
+      "error": null
+    },
+    {
+      "query": "time delay estimation for continuous acoustic emission",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.0050_0"
+      ],
+      "relevant": [
+        "0704.0047_0",
+        "0704.0047_1"
+      ],
+      "false_positive_rate": 1.0,
+      "faithfulness": 0.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.0003001332515850663,
+      "total_latency_ms": 121.43714999911026,
+      "error": null
+    },
+    {
+      "query": "describing the world and evolution of life as information",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.0304_0"
+      ],
+      "relevant": [
+        "0704.0304_1",
+        "0704.0304_0"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00026113314864536125,
+      "total_latency_ms": 126.93049500012421,
+      "error": null
+    },
+    {
+      "query": "statistical learning from compressed observations",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.0671_0"
+      ],
+      "relevant": [
+        "0704.0671_1",
+        "0704.0671_0"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00019226669489095607,
+      "total_latency_ms": 91.94605599986971,
+      "error": null
+    },
+    {
+      "query": "topology design for distributed consensus in sensor networks with random links",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.0954_0"
+      ],
+      "relevant": [
+        "0704.0954_1",
+        "0704.0954_0"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.0001553999027237296,
+      "total_latency_ms": 105.17247499956284,
+      "error": null
+    },
+    {
+      "query": "online shortest path problem under partial monitoring",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.1020_0"
+      ],
+      "relevant": [
+        "0704.1020_1",
+        "0704.1020_0"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.0002130669599864632,
+      "total_latency_ms": 167.7478429992334,
+      "error": null
+    },
+    {
+      "query": "neural network approach to ordinal regression",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.1028_0"
+      ],
+      "relevant": [
+        "0704.1028_1",
+        "0704.1028_0"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00016906706150621176,
+      "total_latency_ms": 97.48733599917614,
+      "error": null
+    },
+    {
+      "query": "relationship between Monte Carlo optimization and parametric machine learning",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.1274_0"
+      ],
+      "relevant": [
+        "0704.1274_0",
+        "0704.1274_1"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00020379981530519822,
+      "total_latency_ms": 111.11486599838827,
+      "error": null
+    },
+    {
+      "query": "exploiting social annotation for automatic resource discovery",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.1675_0"
+      ],
+      "relevant": [
+        "0704.1675_1",
+        "0704.1675_0"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.0002099999013201644,
+      "total_latency_ms": 114.60383500161697,
+      "error": null
+    },
+    {
+      "query": "personalizing image search results on Flickr using tags",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.1676_0"
+      ],
+      "relevant": [
+        "0704.1676_1",
+        "0704.1676_0"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00019260017628160617,
+      "total_latency_ms": 99.62854100012919,
+      "error": null
+    },
+    {
+      "query": "Arabic automatic speech recognition using CMU Sphinx",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.2201_0"
+      ],
+      "relevant": [
+        "0704.2083_1",
+        "0704.2083_0"
+      ],
+      "false_positive_rate": 1.0,
+      "faithfulness": 0.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00015353289199993014,
+      "total_latency_ms": 89.14907600046718,
+      "error": null
+    },
+    {
+      "query": "supervised feature selection via dependence estimation with HSIC",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.2668_0"
+      ],
+      "relevant": [
+        "0704.2668_1",
+        "0704.2668_0"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00021733333899949989,
+      "total_latency_ms": 114.77697099689976,
+      "error": null
+    },
+    {
+      "query": "direct optimization of ranking measures with support vector methods",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.3359_0"
+      ],
+      "relevant": [
+        "0704.3359_0",
+        "0704.3359_1"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.0002387331430024157,
+      "total_latency_ms": 136.71665000219946,
+      "error": null
+    },
+    {
+      "query": "adaptive classification of G-protein coupled receptors",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.3453_0"
+      ],
+      "relevant": [
+        "0704.3453_0",
+        "0704.3453_1"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.0001684660674072802,
+      "total_latency_ms": 90.71820100143668,
+      "error": null
+    },
+    {
+      "query": "robustness of pairwise versus multiclass neural networks for face recognition",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.3515_0"
+      ],
+      "relevant": [
+        "0704.3515_1",
+        "0704.3515_0"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.00019066695434351763,
+      "total_latency_ms": 170.76428400105215,
+      "error": null
+    },
+    {
+      "query": "fault classification in cylinders using SVM and Gaussian mixture models",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0705.0197_0"
+      ],
+      "relevant": [
+        "0705.0197_0",
+        "0705.0197_1"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.0002941999506826202,
+      "total_latency_ms": 182.78445699979784,
+      "error": null
+    },
+    {
+      "query": "structural properties of profile hidden Markov models for protein families",
+      "method": "CosineFilter",
+      "final_chunks": [
+        "0704.2010_0"
+      ],
+      "relevant": [
+        "0704.2010_0",
+        "0704.2010_1"
+      ],
+      "false_positive_rate": 0.0,
+      "faithfulness": 1.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "grade_lat_per_chunk_ms": 0.000328332680510357,
+      "total_latency_ms": 181.83973399936804,
+      "error": null
+    }
+  ],
+  "per_query_b": [
+    {
+      "query": "acoustic emission source localization on aircraft structures",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.0047_0",
+        "0704.0050_0",
+        "0704.0047_2",
+        "0704.0050_6",
+        "0704.0050_5"
+      ],
+      "ratings": [
+        4,
+        4,
+        5,
+        5,
+        4
+      ],
+      "relevant": [
+        "0704.0047_0",
+        "0704.0047_1"
+      ],
+      "false_positive_rate": 0.8,
+      "faithfulness": 0.2,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 823.234042400145,
+      "total_latency_ms": 4156.571625000652,
+      "error": null
+    },
+    {
+      "query": "general regression neural network for locator performance",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.0047_3",
+        "0704.1028_0"
+      ],
+      "ratings": [
+        5,
+        3
+      ],
+      "relevant": [
+        "0704.0047_0",
+        "0704.0047_1"
+      ],
+      "false_positive_rate": 1.0,
+      "faithfulness": 0.0,
+      "triggered_retry": true,
+      "retries": 2,
+      "llm_calls": 15,
+      "grade_lat_per_chunk_ms": 717.2622812664486,
+      "total_latency_ms": 10869.480657998793,
+      "error": null
+    },
+    {
+      "query": "triangulation method for non-destructive testing",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.0050_6",
+        "0704.0047_7",
+        "0704.0047_0",
+        "0704.0047_6"
+      ],
+      "ratings": [
+        5,
+        4,
+        3,
+        3
+      ],
+      "relevant": [
+        "0704.0047_0",
+        "0704.0047_1"
+      ],
+      "false_positive_rate": 0.75,
+      "faithfulness": 0.25,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 819.1874775991892,
+      "total_latency_ms": 4136.026063999452,
+      "error": null
+    },
+    {
+      "query": "blind source separation for simultaneous acoustic sources",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.0050_0",
+        "0704.0050_5",
+        "0704.2644_0",
+        "0704.0050_0",
+        "0704.0050_3"
+      ],
+      "ratings": [
+        5,
+        5,
+        3,
+        5,
+        5
+      ],
+      "relevant": [
+        "0704.0047_0",
+        "0704.0047_1"
+      ],
+      "false_positive_rate": 1.0,
+      "faithfulness": 0.0,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 916.7693397997937,
+      "total_latency_ms": 4616.093233998981,
+      "error": null
+    },
+    {
+      "query": "time delay estimation for continuous acoustic emission",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.0050_0",
+        "0704.0050_0",
+        "0704.0047_0",
+        "0704.0047_0",
+        "0704.0047_2"
+      ],
+      "ratings": [
+        5,
+        5,
+        5,
+        5,
+        3
+      ],
+      "relevant": [
+        "0704.0047_0",
+        "0704.0047_1"
+      ],
+      "false_positive_rate": 0.6,
+      "faithfulness": 0.4,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 627.8487931995187,
+      "total_latency_ms": 3196.776269000111,
+      "error": null
+    },
+    {
+      "query": "describing the world and evolution of life as information",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.0304_0",
+        "0704.0304_0",
+        "0704.0304_2",
+        "0704.0304_3"
+      ],
+      "ratings": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "relevant": [
+        "0704.0304_1",
+        "0704.0304_0"
+      ],
+      "false_positive_rate": 0.5,
+      "faithfulness": 0.5,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 663.7193636008305,
+      "total_latency_ms": 3359.609454000747,
+      "error": null
+    },
+    {
+      "query": "statistical learning from compressed observations",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.0671_0",
+        "0704.0671_0",
+        "0806.3537_0"
+      ],
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "relevant": [
+        "0704.0671_1",
+        "0704.0671_0"
+      ],
+      "false_positive_rate": 0.3333333333333333,
+      "faithfulness": 0.6666666666666666,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 1129.5631032007805,
+      "total_latency_ms": 5681.173924000177,
+      "error": null
+    },
+    {
+      "query": "topology design for distributed consensus in sensor networks with random links",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.0954_0",
+        "0704.0954_0",
+        "0704.0954_5",
+        "0704.0954_4",
+        "0704.0954_8"
+      ],
+      "ratings": [
+        5,
+        5,
+        5,
+        4,
+        3
+      ],
+      "relevant": [
+        "0704.0954_1",
+        "0704.0954_0"
+      ],
+      "false_positive_rate": 0.6,
+      "faithfulness": 0.4,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 866.6670571998111,
+      "total_latency_ms": 4373.6379879992455,
+      "error": null
+    },
+    {
+      "query": "online shortest path problem under partial monitoring",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.1020_0",
+        "0704.1020_0",
+        "0809.2075_0",
+        "0809.2075_0",
+        "0707.2506_0"
+      ],
+      "ratings": [
+        5,
+        5,
+        3,
+        3,
+        3
+      ],
+      "relevant": [
+        "0704.1020_1",
+        "0704.1020_0"
+      ],
+      "false_positive_rate": 0.6,
+      "faithfulness": 0.4,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 603.1714153992652,
+      "total_latency_ms": 3068.8472100009676,
+      "error": null
+    },
+    {
+      "query": "neural network approach to ordinal regression",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.1028_0",
+        "0704.1028_0",
+        "0704.1028_3",
+        "0704.1028_2",
+        "0704.1028_1"
+      ],
+      "ratings": [
+        5,
+        5,
+        5,
+        5,
+        3
+      ],
+      "relevant": [
+        "0704.1028_1",
+        "0704.1028_0"
+      ],
+      "false_positive_rate": 0.4,
+      "faithfulness": 0.6,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 1216.2692665995564,
+      "total_latency_ms": 6115.266649998375,
+      "error": null
+    },
+    {
+      "query": "relationship between Monte Carlo optimization and parametric machine learning",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.1274_0",
+        "0704.1274_1",
+        "0704.1274_0",
+        "0810.0877_0",
+        "0810.0877_0"
+      ],
+      "ratings": [
+        4,
+        5,
+        4,
+        5,
+        5
+      ],
+      "relevant": [
+        "0704.1274_0",
+        "0704.1274_1"
+      ],
+      "false_positive_rate": 0.4,
+      "faithfulness": 0.6,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 833.8969407996046,
+      "total_latency_ms": 4205.75739099877,
+      "error": null
+    },
+    {
+      "query": "exploiting social annotation for automatic resource discovery",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.1675_0",
+        "0704.1675_0",
+        "0704.1675_5",
+        "0704.1675_4",
+        "0805.3747_0"
+      ],
+      "ratings": [
+        5,
+        5,
+        3,
+        5,
+        4
+      ],
+      "relevant": [
+        "0704.1675_1",
+        "0704.1675_0"
+      ],
+      "false_positive_rate": 0.6,
+      "faithfulness": 0.4,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 1084.8511274001794,
+      "total_latency_ms": 5467.269706001389,
+      "error": null
+    },
+    {
+      "query": "personalizing image search results on Flickr using tags",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.1676_0",
+        "0704.1676_0",
+        "0805.3747_0",
+        "0704.1676_2",
+        "0704.1676_9"
+      ],
+      "ratings": [
+        5,
+        5,
+        4,
+        3,
+        5
+      ],
+      "relevant": [
+        "0704.1676_1",
+        "0704.1676_0"
+      ],
+      "false_positive_rate": 0.6,
+      "faithfulness": 0.4,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 1379.1900525997335,
+      "total_latency_ms": 6926.648594999278,
+      "error": null
+    },
+    {
+      "query": "Arabic automatic speech recognition using CMU Sphinx",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.2201_0",
+        "0704.2083_0",
+        "0704.2083_0",
+        "0704.2201_0",
+        "0704.2083_2"
+      ],
+      "ratings": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "relevant": [
+        "0704.2083_1",
+        "0704.2083_0"
+      ],
+      "false_positive_rate": 0.6,
+      "faithfulness": 0.4,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 1313.0897775990888,
+      "total_latency_ms": 6596.662600000855,
+      "error": null
+    },
+    {
+      "query": "supervised feature selection via dependence estimation with HSIC",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.2668_0",
+        "0704.2668_0",
+        "0704.2668_1",
+        "0709.3640_0"
+      ],
+      "ratings": [
+        5,
+        5,
+        5,
+        3
+      ],
+      "relevant": [
+        "0704.2668_1",
+        "0704.2668_0"
+      ],
+      "false_positive_rate": 0.25,
+      "faithfulness": 0.75,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 1072.3269883994362,
+      "total_latency_ms": 5397.32232499955,
+      "error": null
+    },
+    {
+      "query": "direct optimization of ranking measures with support vector methods",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.3359_0",
+        "0704.3359_0",
+        "0810.2764_0",
+        "0710.2889_0",
+        "0810.4611_7"
+      ],
+      "ratings": [
+        5,
+        5,
+        3,
+        3,
+        4
+      ],
+      "relevant": [
+        "0704.3359_0",
+        "0704.3359_1"
+      ],
+      "false_positive_rate": 0.6,
+      "faithfulness": 0.4,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 1648.0041956005152,
+      "total_latency_ms": 8284.97330800019,
+      "error": null
+    },
+    {
+      "query": "adaptive classification of G-protein coupled receptors",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.3453_0",
+        "0704.3453_0",
+        "0708.0171_0"
+      ],
+      "ratings": [
+        5,
+        5,
+        3
+      ],
+      "relevant": [
+        "0704.3453_0",
+        "0704.3453_1"
+      ],
+      "false_positive_rate": 0.3333333333333333,
+      "faithfulness": 0.6666666666666666,
+      "triggered_retry": true,
+      "retries": 2,
+      "llm_calls": 15,
+      "grade_lat_per_chunk_ms": 1187.4574759332365,
+      "total_latency_ms": 17932.74374700195,
+      "error": null
+    },
+    {
+      "query": "robustness of pairwise versus multiclass neural networks for face recognition",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.3515_0",
+        "0704.3515_0",
+        "0704.3515_4",
+        "0704.3515_5"
+      ],
+      "ratings": [
+        5,
+        5,
+        5,
+        3
+      ],
+      "relevant": [
+        "0704.3515_1",
+        "0704.3515_0"
+      ],
+      "false_positive_rate": 0.5,
+      "faithfulness": 0.5,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 1161.4546272001462,
+      "total_latency_ms": 5868.190377997962,
+      "error": null
+    },
+    {
+      "query": "fault classification in cylinders using SVM and Gaussian mixture models",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0705.0197_0",
+        "0705.0197_1",
+        "0705.0197_0",
+        "0705.2310_0",
+        "0705.2236_0"
+      ],
+      "ratings": [
+        5,
+        5,
+        5,
+        4,
+        3
+      ],
+      "relevant": [
+        "0705.0197_0",
+        "0705.0197_1"
+      ],
+      "false_positive_rate": 0.4,
+      "faithfulness": 0.6,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 1166.28344799974,
+      "total_latency_ms": 5886.6497189992515,
+      "error": null
+    },
+    {
+      "query": "structural properties of profile hidden Markov models for protein families",
+      "method": "LLMGrader",
+      "final_chunks": [
+        "0704.2010_0",
+        "0704.2010_0",
+        "0704.2010_1",
+        "0809.4086_1"
+      ],
+      "ratings": [
+        5,
+        5,
+        4,
+        3
+      ],
+      "relevant": [
+        "0704.2010_0",
+        "0704.2010_1"
+      ],
+      "false_positive_rate": 0.25,
+      "faithfulness": 0.75,
+      "triggered_retry": false,
+      "retries": 0,
+      "llm_calls": 5,
+      "grade_lat_per_chunk_ms": 1152.020783199987,
+      "total_latency_ms": 5815.453883998998,
+      "error": null
+    }
+  ]
+}

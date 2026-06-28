@@ -1,0 +1,28 @@
+{
+  "ablation_no_grading": {
+    "method_a_stuffing": {
+      "rouge_l": 0.2440160344142313,
+      "hallucination_rate": 0.13333333333333333
+    },
+    "method_b_mapreduce": {
+      "rouge_l": 0.15118784526929538,
+      "hallucination_rate": 0.5858333333333333
+    }
+  },
+  "graded_baseline": {
+    "method_a_stuffing": {
+      "rouge_l": 0.23498657984916851,
+      "hallucination_rate": 0.7666666666666666,
+      "word_count": 42.25,
+      "llm_calls": 1.0,
+      "time_seconds": 11.705250028800037
+    },
+    "method_b_mapreduce": {
+      "rouge_l": 0.2078907320286219,
+      "hallucination_rate": 0.725,
+      "word_count": 43.5,
+      "llm_calls": 2.1,
+      "time_seconds": 27.104939302000275
+    }
+  }
+}

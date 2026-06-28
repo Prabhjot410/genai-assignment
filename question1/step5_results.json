@@ -1,0 +1,800 @@
+{
+  "config": {
+    "llm_model": "mistral:7b",
+    "top_k": 5,
+    "top_k_sub": 3,
+    "max_new_tok": 256
+  },
+  "metrics": {
+    "method_a_hyde": {
+      "recall@5": 0.6,
+      "llm_calls": 1.0,
+      "latency_ms": 11672.822017050203
+    },
+    "method_b_multiquery": {
+      "recall@5": 0.6,
+      "llm_calls": 1.0,
+      "latency_ms": 4826.834188000066
+    }
+  },
+  "per_query_a": [
+    {
+      "query": "acoustic emission source localization on aircraft structures",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.0050_0",
+        "0704.0047_0",
+        "0704.0047_0",
+        "0704.0050_0",
+        "0704.0050_5"
+      ],
+      "relevant": [
+        "0704.0047_1",
+        "0704.0047_0"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 13148.99405899996,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "general regression neural network for locator performance",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.0047_3",
+        "0704.1028_0",
+        "0704.1028_0",
+        "0705.1031_5",
+        "0805.2752_0"
+      ],
+      "relevant": [
+        "0704.0047_1",
+        "0704.0047_0"
+      ],
+      "recall@5": 0.0,
+      "llm_calls": 1,
+      "latency_ms": 13427.5618640022,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "triangulation method for non-destructive testing",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.0050_6",
+        "0704.0047_6",
+        "0704.0047_7",
+        "0704.0047_0",
+        "0704.0050_1"
+      ],
+      "relevant": [
+        "0704.0047_1",
+        "0704.0047_0"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 11326.279750002868,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "blind source separation for simultaneous acoustic sources",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.0050_4",
+        "0704.0050_0",
+        "0704.0050_3",
+        "0704.0050_5",
+        "0807.4198_0"
+      ],
+      "relevant": [
+        "0704.0047_1",
+        "0704.0047_0"
+      ],
+      "recall@5": 0.0,
+      "llm_calls": 1,
+      "latency_ms": 13753.26376799785,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "time delay estimation for continuous acoustic emission",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.0050_0",
+        "0704.0047_0",
+        "0704.0050_5",
+        "0704.0050_0",
+        "0704.0047_0"
+      ],
+      "relevant": [
+        "0704.0047_1",
+        "0704.0047_0"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 10959.480735000398,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "describing the world and evolution of life as information",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.0304_0",
+        "0704.0304_0",
+        "0704.0304_2",
+        "0803.1087_0",
+        "0711.4507_0"
+      ],
+      "relevant": [
+        "0704.0304_0",
+        "0704.0304_1"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 14181.341153998801,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "statistical learning from compressed observations",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.0671_0",
+        "0704.0671_0",
+        "0806.3537_0",
+        "0708.1242_1",
+        "0809.4632_0"
+      ],
+      "relevant": [
+        "0704.0671_0",
+        "0704.0671_1"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 7913.118397002108,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "topology design for distributed consensus in sensor networks with random links",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.0954_0",
+        "0704.0954_0",
+        "0704.0954_4",
+        "0704.0954_5",
+        "0704.0954_8"
+      ],
+      "relevant": [
+        "0704.0954_0",
+        "0704.0954_1"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 12894.534144001227,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "online shortest path problem under partial monitoring",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.1020_0",
+        "0704.1020_0",
+        "0807.1494_0",
+        "0802.2655_0",
+        "0704.1020_7"
+      ],
+      "relevant": [
+        "0704.1020_1",
+        "0704.1020_0"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 13996.094170997821,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "neural network approach to ordinal regression",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.1028_0",
+        "0704.1028_0",
+        "0704.1028_3",
+        "0704.1028_2",
+        "0704.1028_1"
+      ],
+      "relevant": [
+        "0704.1028_1",
+        "0704.1028_0"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 7926.985754998896,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "relationship between Monte Carlo optimization and parametric machine learning",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.1274_0",
+        "0704.1274_1",
+        "0704.1274_0",
+        "0810.0877_0",
+        "0810.0877_0"
+      ],
+      "relevant": [
+        "0704.1274_0",
+        "0704.1274_1"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 9844.568068001536,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "exploiting social annotation for automatic resource discovery",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.1675_0",
+        "0704.1675_0",
+        "0805.3747_0",
+        "0704.1675_5",
+        "0704.1675_4"
+      ],
+      "relevant": [
+        "0704.1675_1",
+        "0704.1675_0"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 9511.879128000146,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "personalizing image search results on Flickr using tags",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.1676_0",
+        "0704.1676_0",
+        "0704.1676_2",
+        "0704.1676_3",
+        "0704.1676_1"
+      ],
+      "relevant": [
+        "0704.1676_1",
+        "0704.1676_0"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 6931.334815002629,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "Arabic automatic speech recognition using CMU Sphinx",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.2201_0",
+        "0704.2083_0",
+        "0704.2201_0",
+        "0704.2083_0",
+        "0704.2201_4"
+      ],
+      "relevant": [
+        "0704.2083_1",
+        "0704.2083_0"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 13512.3119350028,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "supervised feature selection via dependence estimation with HSIC",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.2668_0",
+        "0704.2668_1",
+        "0809.1493_0",
+        "0707.0701_0",
+        "0804.0188_0"
+      ],
+      "relevant": [
+        "0704.2668_1",
+        "0704.2668_0"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 13639.399887000764,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "direct optimization of ranking measures with support vector methods",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.3359_0",
+        "0710.2889_0",
+        "0804.4898_0",
+        "0704.3359_0",
+        "0806.4802_1"
+      ],
+      "relevant": [
+        "0704.3359_0",
+        "0704.3359_1"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 11628.593797999201,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "adaptive classification of G-protein coupled receptors",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.3453_0",
+        "0704.3453_0",
+        "0708.0171_0",
+        "0704.1028_0",
+        "0710.2227_4"
+      ],
+      "relevant": [
+        "0704.3453_0",
+        "0704.3453_1"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 12585.898911998811,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "robustness of pairwise versus multiclass neural networks for face recognition",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.3515_0",
+        "0704.3515_0",
+        "0704.3515_4",
+        "0704.3515_5",
+        "0704.3515_2"
+      ],
+      "relevant": [
+        "0704.3515_0",
+        "0704.3515_1"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 11961.255942998832,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "fault classification in cylinders using SVM and Gaussian mixture models",
+      "method": "HyDE",
+      "retrieved": [
+        "0705.0197_0",
+        "0705.0197_1",
+        "0705.0197_0",
+        "0705.2310_0",
+        "0705.2236_0"
+      ],
+      "relevant": [
+        "0705.0197_0",
+        "0705.0197_1"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 11274.866036997992,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "structural properties of profile hidden Markov models for protein families",
+      "method": "HyDE",
+      "retrieved": [
+        "0704.2010_1",
+        "0704.2010_0",
+        "0704.2010_0",
+        "0706.2040_0",
+        "0704.2010_3"
+      ],
+      "relevant": [
+        "0704.2010_0",
+        "0704.2010_1"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 13038.678020999214,
+      "completeness_1to5": null,
+      "error": null
+    }
+  ],
+  "per_query_b": [
+    {
+      "query": "acoustic emission source localization on aircraft structures",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0704.0047_7",
+        "0704.0047_1",
+        "0704.0050_6",
+        "0704.0047_0",
+        "0704.0047_2"
+      ],
+      "relevant": [
+        "0704.0047_1",
+        "0704.0047_0"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 6589.7624580029515,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "general regression neural network for locator performance",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0704.1028_3",
+        "0705.1031_5",
+        "0711.2061_2",
+        "0704.1028_0",
+        "0704.0047_3"
+      ],
+      "relevant": [
+        "0704.0047_1",
+        "0704.0047_0"
+      ],
+      "recall@5": 0.0,
+      "llm_calls": 1,
+      "latency_ms": 4242.613957001595,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "triangulation method for non-destructive testing",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0805.1153_4",
+        "0704.0047_6",
+        "0704.0050_6",
+        "0704.0047_7"
+      ],
+      "relevant": [
+        "0704.0047_1",
+        "0704.0047_0"
+      ],
+      "recall@5": 0.0,
+      "llm_calls": 1,
+      "latency_ms": 5303.3443320018705,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "blind source separation for simultaneous acoustic sources",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0704.0050_3",
+        "0704.0050_0",
+        "0704.0050_5",
+        "0704.0050_4"
+      ],
+      "relevant": [
+        "0704.0047_1",
+        "0704.0047_0"
+      ],
+      "recall@5": 0.0,
+      "llm_calls": 1,
+      "latency_ms": 4776.530441999057,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "time delay estimation for continuous acoustic emission",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0704.0050_6",
+        "0704.0047_2",
+        "0704.0050_0",
+        "0704.0050_1"
+      ],
+      "relevant": [
+        "0704.0047_1",
+        "0704.0047_0"
+      ],
+      "recall@5": 0.0,
+      "llm_calls": 1,
+      "latency_ms": 4055.467502999818,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "describing the world and evolution of life as information",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0801.4790_3",
+        "0704.0304_2",
+        "0704.0304_0"
+      ],
+      "relevant": [
+        "0704.0304_0",
+        "0704.0304_1"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 3863.581644000078,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "statistical learning from compressed observations",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0805.1480_1",
+        "0706.3679_1",
+        "0806.3537_0",
+        "0704.0671_1",
+        "0704.0671_0"
+      ],
+      "relevant": [
+        "0704.0671_0",
+        "0704.0671_1"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 2618.1593500004965,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "topology design for distributed consensus in sensor networks with random links",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0704.0954_5",
+        "0704.0954_7",
+        "0704.0954_4",
+        "0704.0954_0"
+      ],
+      "relevant": [
+        "0704.0954_0",
+        "0704.0954_1"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 4783.555967998836,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "online shortest path problem under partial monitoring",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0803.3501_6",
+        "0706.0465_7",
+        "0704.0671_4",
+        "0809.2075_0",
+        "0704.1020_0"
+      ],
+      "relevant": [
+        "0704.1020_1",
+        "0704.1020_0"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 3254.5681669980695,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "neural network approach to ordinal regression",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0704.1028_1",
+        "0704.1028_3",
+        "0704.1028_0"
+      ],
+      "relevant": [
+        "0704.1028_1",
+        "0704.1028_0"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 7027.890170000319,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "relationship between Monte Carlo optimization and parametric machine learning",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0810.0877_0",
+        "0704.1274_1",
+        "0704.1274_0"
+      ],
+      "relevant": [
+        "0704.1274_0",
+        "0704.1274_1"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 4849.84616300062,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "exploiting social annotation for automatic resource discovery",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0805.3747_1",
+        "0805.3747_6",
+        "0704.1675_4",
+        "0704.1675_0"
+      ],
+      "relevant": [
+        "0704.1675_1",
+        "0704.1675_0"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 3991.789117000735,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "personalizing image search results on Flickr using tags",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0704.1676_9",
+        "0704.1676_2",
+        "0704.1676_0"
+      ],
+      "relevant": [
+        "0704.1676_1",
+        "0704.1676_0"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 4947.7293099989765,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "Arabic automatic speech recognition using CMU Sphinx",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0704.2083_2",
+        "0704.2201_0",
+        "0704.2083_0"
+      ],
+      "relevant": [
+        "0704.2083_1",
+        "0704.2083_0"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 3841.444790999958,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "supervised feature selection via dependence estimation with HSIC",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0810.5573_0",
+        "0810.5573_2",
+        "0804.4451_1",
+        "0704.2668_0",
+        "0704.2668_1"
+      ],
+      "relevant": [
+        "0704.2668_1",
+        "0704.2668_0"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 6931.495926997741,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "direct optimization of ranking measures with support vector methods",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0810.2764_0",
+        "0704.3359_1",
+        "0704.3359_0"
+      ],
+      "relevant": [
+        "0704.3359_0",
+        "0704.3359_1"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 3649.1130239992344,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "adaptive classification of G-protein coupled receptors",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0712.0744_1",
+        "0704.3453_2",
+        "0704.3453_0"
+      ],
+      "relevant": [
+        "0704.3453_0",
+        "0704.3453_1"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 4819.663163001678,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "robustness of pairwise versus multiclass neural networks for face recognition",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0704.3515_4",
+        "0704.3515_0"
+      ],
+      "relevant": [
+        "0704.3515_0",
+        "0704.3515_1"
+      ],
+      "recall@5": 0.5,
+      "llm_calls": 1,
+      "latency_ms": 5044.841459999589,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "fault classification in cylinders using SVM and Gaussian mixture models",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0705.2236_2",
+        "0705.2236_3",
+        "0705.0197_0",
+        "0706.0465_3",
+        "0705.0197_1"
+      ],
+      "relevant": [
+        "0705.0197_0",
+        "0705.0197_1"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 7204.357372000231,
+      "completeness_1to5": null,
+      "error": null
+    },
+    {
+      "query": "structural properties of profile hidden Markov models for protein families",
+      "method": "MultiQuery",
+      "retrieved": [
+        "0704.2010_4",
+        "0704.2010_0",
+        "0704.2010_1"
+      ],
+      "relevant": [
+        "0704.2010_0",
+        "0704.2010_1"
+      ],
+      "recall@5": 1.0,
+      "llm_calls": 1,
+      "latency_ms": 4740.929441999469,
+      "completeness_1to5": null,
+      "error": null
+    }
+  ]
+}

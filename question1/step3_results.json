@@ -1,0 +1,25 @@
+{
+  "step": 3,
+  "method_A": {
+    "model": "all-MiniLM-L6-v2",
+    "index_type": "IndexFlatIP",
+    "dim": 384,
+    "total_vectors": 3822,
+    "embed_time_s": 31.274,
+    "embed_per_100": 0.8183,
+    "build_time": 0.001,
+    "index_size_mb": 5.599,
+    "retrieval_ms": 0.426
+  },
+  "method_B": {
+    "model": "BAAI/bge-base-en-v1.5",
+    "index_type": "IndexHNSWFlat",
+    "dim": 768,
+    "total_vectors": 3822,
+    "embed_time_s": 207.018,
+    "embed_per_100": 5.4165,
+    "build_time": 0.089,
+    "index_size_mb": 12.187,
+    "retrieval_ms": 0.315
+  }
+}

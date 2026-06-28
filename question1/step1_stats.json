@@ -1,0 +1,133 @@
+{
+  "total_documents": 500,
+  "avg_document_length": 141.61,
+  "min_document_length": 26,
+  "max_document_length": 289,
+  "total_tokens": 70807,
+  "vocabulary_size": 7252,
+  "top_20_tokens": [
+    {
+      "token": "the",
+      "count": 4495
+    },
+    {
+      "token": "of",
+      "count": 3072
+    },
+    {
+      "token": "a",
+      "count": 1957
+    },
+    {
+      "token": "and",
+      "count": 1839
+    },
+    {
+      "token": "to",
+      "count": 1594
+    },
+    {
+      "token": "in",
+      "count": 1515
+    },
+    {
+      "token": "is",
+      "count": 1165
+    },
+    {
+      "token": "for",
+      "count": 1002
+    },
+    {
+      "token": "we",
+      "count": 939
+    },
+    {
+      "token": "that",
+      "count": 752
+    },
+    {
+      "token": "this",
+      "count": 727
+    },
+    {
+      "token": "on",
+      "count": 583
+    },
+    {
+      "token": "are",
+      "count": 554
+    },
+    {
+      "token": "with",
+      "count": 519
+    },
+    {
+      "token": "as",
+      "count": 501
+    },
+    {
+      "token": "an",
+      "count": 483
+    },
+    {
+      "token": "by",
+      "count": 448
+    },
+    {
+      "token": "be",
+      "count": 376
+    },
+    {
+      "token": "from",
+      "count": 327
+    },
+    {
+      "token": "can",
+      "count": 319
+    }
+  ],
+  "top_categories": [
+    {
+      "category": "cs.AI",
+      "count": 375
+    },
+    {
+      "category": "cs.LG",
+      "count": 172
+    },
+    {
+      "category": "cs.NE",
+      "count": 58
+    },
+    {
+      "category": "cs.IT",
+      "count": 38
+    },
+    {
+      "category": "math.IT",
+      "count": 38
+    },
+    {
+      "category": "cs.LO",
+      "count": 36
+    },
+    {
+      "category": "cs.CV",
+      "count": 27
+    },
+    {
+      "category": "cs.CL",
+      "count": 20
+    },
+    {
+      "category": "math.ST",
+      "count": 20
+    },
+    {
+      "category": "stat.TH",
+      "count": 20
+    }
+  ],
+  "text_field_used": "clean_abstract"
+}

@@ -1,0 +1,22 @@
+{
+  "step": 2,
+  "method_A": {
+    "method": "Method A",
+    "total_chunks": 500,
+    "avg_chunk_length": 141.86,
+    "std_chunk_length": 53.49,
+    "min_chunk_length": 26,
+    "max_chunk_length": 289,
+    "intra_chunk_coherence": 0.4292
+  },
+  "method_B": {
+    "method": "Method B",
+    "total_chunks": 3322,
+    "avg_chunk_length": 21.35,
+    "std_chunk_length": 11.58,
+    "min_chunk_length": 1,
+    "max_chunk_length": 110,
+    "intra_chunk_coherence": 0.9899
+  },
+  "winner_coherence": "B"
+}

@@ -1,0 +1,3 @@
+step,stuffing_rouge_l,stuffing_hallucination,stuffing_word_count,stuffing_llm_calls,stuffing_time_s,mapreduce_rouge_l,mapreduce_hallucination,mapreduce_word_count,mapreduce_llm_calls,mapreduce_time_s,llm_call_ratio,recommend_mapreduce
+7,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,False
+7,0.23498657984916851,0.7666666666666666,42.25,1.0,11.705250028800037,0.2078907320286219,0.725,43.5,2.1,27.104939302000275,2.1,True

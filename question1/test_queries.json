@@ -1,0 +1,162 @@
+[
+  {
+    "query": "acoustic emission source localization on aircraft structures",
+    "relevant": [
+      "0704.0047_0",
+      "0704.0047_1"
+    ],
+    "reference": "Acoustic emission source localization on aircraft uses sensor antennas and neural networks to identify defect locations without triangulation."
+  },
+  {
+    "query": "general regression neural network for locator performance",
+    "relevant": [
+      "0704.0047_0",
+      "0704.0047_1"
+    ],
+    "reference": "A general regression neural network learns from examples to solve the location problem, with accuracy depending on sound velocity and specimen properties."
+  },
+  {
+    "query": "triangulation method for non-destructive testing",
+    "relevant": [
+      "0704.0047_0",
+      "0704.0047_1"
+    ],
+    "reference": "Conventional triangulation analyzes sonic ray paths to locate emission sources; the intelligent locator achieves comparable accuracy while avoiding this."
+  },
+  {
+    "query": "blind source separation for simultaneous acoustic sources",
+    "relevant": [
+      "0704.0047_0",
+      "0704.0047_1"
+    ],
+    "reference": "Blind source separation isolates signals from two simultaneously active continuous acoustic emission sources."
+  },
+  {
+    "query": "time delay estimation for continuous acoustic emission",
+    "relevant": [
+      "0704.0047_0",
+      "0704.0047_1"
+    ],
+    "reference": "Time delay estimation determines the difference in arrival times of acoustic signals at different sensors."
+  },
+  {
+    "query": "describing the world and evolution of life as information",
+    "relevant": [
+      "0704.0304_0",
+      "0704.0304_1"
+    ],
+    "reference": "The paper argues that describing the world as evolving information helps study the evolution of life and cognition beyond traditional material descriptions."
+  },
+  {
+    "query": "statistical learning from compressed observations",
+    "relevant": [
+      "0704.0671_0",
+      "0704.0671_1"
+    ],
+    "reference": "It studies constructing a predictor from compressed observations, building predictors from an i.i.d. training sample of a joint distribution."
+  },
+  {
+    "query": "topology design for distributed consensus in sensor networks with random links",
+    "relevant": [
+      "0704.0954_0",
+      "0704.0954_1"
+    ],
+    "reference": "It designs network topology for distributed consensus in sensor networks where communication links fail randomly and resources are scarce."
+  },
+  {
+    "query": "online shortest path problem under partial monitoring",
+    "relevant": [
+      "0704.1020_0",
+      "0704.1020_1"
+    ],
+    "reference": "The online shortest path problem is analyzed under partial monitoring on a weighted directed acyclic graph with adversarially changing edge weights."
+  },
+  {
+    "query": "neural network approach to ordinal regression",
+    "relevant": [
+      "0704.1028_0",
+      "0704.1028_1"
+    ],
+    "reference": "A simple neural network is adapted to learn ordinal categories, combining properties of classification and regression."
+  },
+  {
+    "query": "relationship between Monte Carlo optimization and parametric machine learning",
+    "relevant": [
+      "0704.1274_0",
+      "0704.1274_1"
+    ],
+    "reference": "It explores the close relationship between Monte Carlo optimization of a parametrized integral, parametric machine learning, and blackbox optimization."
+  },
+  {
+    "query": "exploiting social annotation for automatic resource discovery",
+    "relevant": [
+      "0704.1675_0",
+      "0704.1675_1"
+    ],
+    "reference": "Social annotations (tags) are exploited to automatically discover and integrate information resources for mediators and mashups."
+  },
+  {
+    "query": "personalizing image search results on Flickr using tags",
+    "relevant": [
+      "0704.1676_0",
+      "0704.1676_1"
+    ],
+    "reference": "User tags, groups and social contacts on Flickr are used to personalize and improve image search results."
+  },
+  {
+    "query": "Arabic automatic speech recognition using CMU Sphinx",
+    "relevant": [
+      "0704.2083_0",
+      "0704.2083_1"
+    ],
+    "reference": "An Arabic automatic speech recognition system is built using the open-source CMU Sphinx toolkit."
+  },
+  {
+    "query": "supervised feature selection via dependence estimation with HSIC",
+    "relevant": [
+      "0704.2668_0",
+      "0704.2668_1"
+    ],
+    "reference": "Features are selected by maximizing the Hilbert-Schmidt Independence Criterion as a measure of dependence between features and labels."
+  },
+  {
+    "query": "direct optimization of ranking measures with support vector methods",
+    "relevant": [
+      "0704.3359_0",
+      "0704.3359_1"
+    ],
+    "reference": "A method is presented to directly optimize sophisticated ranking performance measures for web page ranking and collaborative filtering."
+  },
+  {
+    "query": "adaptive classification of G-protein coupled receptors",
+    "relevant": [
+      "0704.3453_0",
+      "0704.3453_1"
+    ],
+    "reference": "An adaptive strategy classifies G-protein coupled receptors, addressing the inability of static models to incorporate new domain knowledge."
+  },
+  {
+    "query": "robustness of pairwise versus multiclass neural networks for face recognition",
+    "relevant": [
+      "0704.3515_0",
+      "0704.3515_1"
+    ],
+    "reference": "It compares the robustness of pairwise and multiclass neural-network classifiers for face recognition under noise and image corruption."
+  },
+  {
+    "query": "fault classification in cylinders using SVM and Gaussian mixture models",
+    "relevant": [
+      "0705.0197_0",
+      "0705.0197_1"
+    ],
+    "reference": "Gaussian mixture models and support vector machines are used to classify faults in a population of cylindrical shells."
+  },
+  {
+    "query": "structural properties of profile hidden Markov models for protein families",
+    "relevant": [
+      "0704.2010_0",
+      "0704.2010_1"
+    ],
+    "reference": "Structural properties of profile hidden Markov models are studied for detecting remote homologue protein families."
+  }
+]

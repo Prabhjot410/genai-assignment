@@ -1,0 +1,17 @@
+step,metric,method_a,method_b,winner
+Q2-Step2-intent,accuracy,0.54,0.62,Method B
+Q2-Step2-intent,macro_f1,0.4664,0.5148,Method B
+Q2-Step2-intent,latency_ms_per_utterance,781.4803,27.3428,Method B
+Q2-Step2-intent,novel_intent_accuracy,1.0,0.6,Method A
+Q2-Step3-memory,avg_context_tokens_per_turn,288.2667,173.3556,Method B
+Q2-Step3-memory,coreference_accuracy,1.0,1.0,tie
+Q2-Step3-memory,retention_accuracy,0.0,0.6667,Method B
+Q2-Step4-retrieval,recall_at_3,0.5056,0.5389,Method B
+Q2-Step4-retrieval,precision_at_3,0.2,0.2111,Method B
+Q2-Step4-retrieval,oos_detection_rate,0.0833,0.75,Method B
+Q2-Step4-retrieval,latency_ms_per_query,56.4385,78.7835,Method A
+Q2-Step5-generation,bleu4,0.1024,0.1095,Method B
+Q2-Step5-generation,rouge_l,0.3074,0.2771,Method A
+Q2-Step5-generation,hallucination_rate,0.1333,0.1667,Method A
+Q2-Step5-generation,latency_ms_per_turn,5079.0977,6111.9058,Method A
+Q2-Step5-generation,avg_response_length_words,28.8333,35.9333,tie
